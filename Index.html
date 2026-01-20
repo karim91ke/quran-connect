@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+    <title>Quran Connect</title>
+</head>
+<body>
+    <h1>Quran Connect</h1>
+    <button id="login">Login con Pi</button>
+    <script>
+        window.Pi.init({ version: "2.0", sandbox: false });
+        document.getElementById('login').onclick = async () => {
+            const scopes = ['username', 'payments'];
+            try {
+                const auth = await window.Pi.authenticate(scopes, (p) => console.log("Pagamento incompleto:", p));
+                alert("Ciao " + auth.user.username + "! Login effettuato.");
+            } catch (e) { alert("Errore: " + e.message); }
+        };
+    </script>
+</body>
+</html>
